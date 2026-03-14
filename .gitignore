@@ -1,0 +1,8 @@
+conf/.env.*
+.idea/
+.vscode/.*
+.DS_Store
+.pytest_cache/
+.coverage
+logs/*.log
+.*/__pychache__/
