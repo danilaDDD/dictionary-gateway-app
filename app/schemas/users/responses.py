@@ -1,6 +1,10 @@
 from pydantic import BaseModel, ConfigDict
-from app.schemas.responses.base import BaseTokensResponse
 
+from app.schemas.users.base import BaseTokensResponse
+
+
+class TokensResponse(BaseTokensResponse):
+    pass
 
 class BaseUserResponse(BaseModel):
     id: int

@@ -3,10 +3,7 @@ import os
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def get_env_file_path(env=None) -> str:
-    env_dir = "envfiles"
-    if env:
-        return f"{BASE_DIR}/{env_dir}/.env.{env}"
-    path = f"{BASE_DIR}/{env_dir}/.env.{os.getenv('ENV', 'dev')}"
-    if not os.path.exists(path):
-        return f"{BASE_DIR}/{env_dir}/.env"
-    return path
+    env_dir = "conf"
+    env_file = f".env.{env}" if env else ".env"
+
+    return os.path.join(BASE_DIR, env_dir, env_file)

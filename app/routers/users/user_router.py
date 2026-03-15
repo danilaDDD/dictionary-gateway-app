@@ -1,11 +1,10 @@
-import datetime
-from email.header import Header
-
 from fastapi import APIRouter, Response, Depends
 from starlette import status
 
-from app.schemas.requests.user_requests import CreateUserRequest, PutUserRequest
-from app.schemas.responses.user_responses import CreateUserResponse, UserResponseEntity
+from app.schemas.users.requests import CreateUserRequest, PutUserRequest
+from app.schemas.users.responses import CreateUserResponse, UserResponseEntity
+from app.security.security import valid_primary_token
+from app.services.users_rest_service import get_users_rest_service, UsersRestService
 
 user_router = APIRouter(
     prefix="/users",
@@ -20,8 +19,10 @@ user_router = APIRouter(
                 }
 )
 async def create_user(request_body: CreateUserRequest,
-                      response: Response) -> CreateUserResponse:
-    raise NotImplementedError("This endpoint is not implemented yet.")
+                      response: Response,
+                      auth = Depends(valid_primary_token),
+                      rest_service: UsersRestService = Depends(get_users_rest_service)) -> CreateUserResponse:
+    return await rest_service.create_user(request_body)
 
 
 @user_router.put("/{id}/",
@@ -31,7 +32,8 @@ async def create_user(request_body: CreateUserRequest,
                          "description": "User update successfully."
                      }
                  })
-async def edit_user(request: PutUserRequest, id: int) -> UserResponseEntity:
+async def edit_user(request: PutUserRequest, id: int,
+                    auth = Depends(valid_primary_token)) -> UserResponseEntity:
 
     raise NotImplementedError("This endpoint is not implemented yet.")
 
@@ -43,7 +45,8 @@ async def edit_user(request: PutUserRequest, id: int) -> UserResponseEntity:
                          "description": "User retrieved successfully."
                      }
                  })
-async def get_user(id: int) -> UserResponseEntity:
+async def get_user(id: int,
+                   auth = Depends(valid_primary_token)) -> UserResponseEntity:
     raise NotImplementedError("This endpoint is not implemented yet.")
 
 
@@ -54,7 +57,7 @@ async def get_user(id: int) -> UserResponseEntity:
                          "description": "Users retrieved successfully."
                      }
                  })
-async def get_all_users() -> list[UserResponseEntity]:
+async def get_all_users(auth = Depends(valid_primary_token)) -> list[UserResponseEntity]:
     raise NotImplementedError("This endpoint is not implemented yet.")
 
 

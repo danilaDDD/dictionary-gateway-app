@@ -1,9 +1,9 @@
-from fastapi import APIRouter, status, Response, Depends, HTTPException
-from jwt import DecodeError
+from fastapi import APIRouter, status, Response, Depends
 
-from app.schemas.requests.auth_requests import TokensRequest, RefreshTokensRequest
-from app.schemas.responses.token_responses import TokensResponse
-from app.schemas.schemas import Token
+from app.schemas.users.requests import TokensRequest, RefreshTokensRequest
+from app.schemas.users.responses import TokensResponse
+from app.schemas.users.schemas import Token
+from app.security.security import valid_primary_token
 
 auth_router = APIRouter(
     prefix="/tokens",
@@ -18,7 +18,8 @@ auth_router = APIRouter(
                       },
                   }
 )
-async def get_token_access(request: TokensRequest, response: Response) -> TokensResponse:
+async def get_token_access(request: TokensRequest, response: Response,
+                           auth = Depends(valid_primary_token)) -> TokensResponse:
     raise NotImplementedError("This endpoint is not implemented yet.")
 
 
@@ -31,5 +32,6 @@ async def get_token_access(request: TokensRequest, response: Response) -> Tokens
                   }
 )
 async def refresh_tokens(request: RefreshTokensRequest,
-                         response: Response) -> Token:
+                         response: Response,
+                         auth = Depends(valid_primary_token)) -> Token:
     raise NotImplementedError("This endpoint is not implemented yet.")
